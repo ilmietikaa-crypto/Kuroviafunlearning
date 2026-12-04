@@ -20,7 +20,7 @@ Tekan **Layar penuh**. Peringkat kelompok tersimpan di browser perangkat tersebu
 
 ## Petualangan
 Empat wilayah (satu per bab). Kalahkan penjaga untuk membuka wilayah berikutnya; sisa nyawa menjadi bintang.
-"Mode guru" membuka semua wilayah.
+Wilayah berikutnya hanya terbuka setelah meraih minimal 1 bintang.
 
 ## Audio dan gambar
 - Musik latar: komposisi asli yang disintesis dengan kode (`assets/audio`).
