@@ -1,5 +1,6 @@
 import {$,$$,esc,tx,shuffle,sample,charImg,load,save,beep,confetti} from './core.js';
 import {VOCAB,SENTENCES,QUESTIONS,BAB} from '../data/bank.js';
+import {zoom} from './fit.js';
 import {picture,monster} from './art.js';
 
 export const GAMES = [
@@ -176,7 +177,7 @@ function run(root,g,items,quest){
 function drag(el,cb){
  let sx,sy,moved,on=false;
  el.onpointerdown=e=>{on=true;moved=false;sx=e.clientX;sy=e.clientY;el.setPointerCapture(e.pointerId)};
- el.onpointermove=e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>8)moved=true;if(moved){el.style.transform=`translate(${dx}px,${dy}px)`;el.style.zIndex=9}};
+ el.onpointermove=e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>8)moved=true;if(moved){el.style.transform=`translate(${dx/zoom()}px,${dy/zoom()}px)`;el.style.zIndex=9}};
  el.onpointerup=e=>{if(!on)return;on=false;el.style.transform='';el.style.zIndex='';if(!moved)return cb(null);el.style.pointerEvents='none';const t=document.elementFromPoint(e.clientX,e.clientY);el.style.pointerEvents='';if(t)cb(t)};
  el.onpointercancel=()=>{on=false;el.style.transform=''};
  el.onclick=e=>{if(e.detail===0)cb(null)}; // keyboard

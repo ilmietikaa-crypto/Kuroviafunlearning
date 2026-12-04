@@ -1,13 +1,13 @@
 import {$,$$,esc,CHARS,charImg,emblem,load,save,confetti} from './core.js';
 import {GAMES,gamePage,stopGame} from './games.js';
 import {duelPage,stopDuel} from './duel.js';
+import {initFit} from './fit.js';
 import {questPage} from './quest.js';
 import {musicFor,initMusic} from './music.js';
 const root=$('#app');
 const home=()=>{const me=load();root.innerHTML=`<section class="home scene"><div class="title"><h1 class="logo">Kurovia</h1><p>Petualangan Bahasa Arab · Kelas VIII MTs</p>
  <div class="cta"><a class="btn huge" href="#/world">Mulai Petualangan</a><a class="btn alt" href="#/quest">Petualangan</a><a class="btn alt" href="#/battle">Battle Kelompok</a></div></div>
- <div class="heroes">${charImg('zayn','float')}${charImg(me.char==='zayn'||me.char==='layla'?'nunu':me.char,'bounce small')}${charImg('layla','float late')}</div></section>
- <section class="howto"><h2>Petunjuk permainan</h2><ol><li><b>Pilih karakter</b> yang akan menemanimu.</li><li><b>Jelajahi peta</b> dan mainkan sembilan permainan. Baca pembahasan setelah menjawab.</li><li><b>Kumpulkan poin</b>, raih lencana, dan pecahkan rekormu.</li></ol><p class="draft">Catatan untuk guru: teks Arab di bank soal masih draf dan perlu dicocokkan dengan buku.</p></section>`};
+ <div class="heroes">${charImg('zayn','float')}${charImg(me.char==='zayn'||me.char==='layla'?'nunu':me.char,'bounce small')}${charImg('layla','float late')}</div></section>`};
 const world=()=>{const p=load();root.innerHTML=`<section class="world scene"><h1 class="sign">Peta Permainan</h1><div class="path">${GAMES.map((g,i)=>`<a class="station s${i}" href="#/game/${g.id}"><span class="thumb"><img src="assets/ui/${g.icon}.webp" alt=""></span><span><small>${g.sub}</small><b>${g.name}</b><em>${g.desc}</em><i>Skor terbaik: ${p.best[g.id]||0}</i></span><span class="go">Main</span></a>`).join('')}</div></section>`};
 function characters(){const me=load();const sel=CHARS.find(c=>c.id===me.char)||CHARS[0];
  root.innerHTML=`<section class="collection scene"><h1 class="sign">Koleksi Karakter</h1><div class="showcase">${charImg(sel.id,'float')}<div class="parch"><h2>${sel.name}</h2><p>${sel.desc}</p><p class="kicker">Teman petualanganmu</p><div><button class="mini" data-a="cheer">Reaksi benar</button> <button class="mini" data-a="sad">Reaksi salah</button> <button class="mini" data-a="victory">Menang</button></div><p>Karakter pilihanmu akan menemanimu di setiap permainan.</p></div></div>
@@ -30,7 +30,7 @@ function route(){stopGame();stopDuel();document.querySelector('.confetti')?.remo
  $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===`#/${page}`));
  const R={'':home,quest:()=>questPage(root),battle:()=>duelPage(root),world,characters,leaderboard,achievements,game:()=>gamePage(root,arg)};
  (R[page]||home)();scrollTo(0,0)}
-initMusic($('#mus'));addEventListener('hashchange',route);route();
+initMusic($('#mus'));addEventListener('hashchange',route);initFit();route();
 const snd=$('#snd');const lab=()=>snd.textContent=load().sound?'Suara: hidup':'Suara: mati';snd.onclick=()=>{save({sound:!load().sound});lab()};lab();
 
 document.addEventListener('change',e=>{if(e.target.matches('.pick input'))document.querySelectorAll(`.pick input[name="${e.target.name}"]`).forEach(i=>i.parentElement.classList.toggle('on',i.checked))});

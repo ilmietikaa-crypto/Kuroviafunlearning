@@ -150,3 +150,25 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-se
 .quit{position:fixed;left:10px;bottom:10px;align-self:auto}.screen.scene{padding-bottom:80px}
 body[data-page=battle] .fs{bottom:56px}
 @media(max-width:700px){.regions{grid-template-columns:1fr}.memory{grid-template-columns:repeat(3,1fr);gap:8px}.monster{width:100px;height:100px}.buzzer{width:48%;min-height:90px;font-size:30px}}
+
+/* ukuran dasar tetap (px); fit.js yang memperbesar/memperkecil sesuai layar */
+#app>section{width:100%}
+.home{min-height:0;justify-content:center;gap:24px;padding:20px 16px}
+.logo{font-size:clamp(64px,13vw,120px)}.heroes .char{height:240px;max-width:36vw}.heroes .small{height:120px;max-width:22vw}.heroes{gap:60px}
+.screen{padding:10px 20px 14px;font-size:18px;gap:9px}.screen.scene{padding-bottom:56px}
+.screen .question{font-size:30px;padding:8px 20px}.screen .choice{font-size:24px;min-height:64px;padding:6px 12px}.screen .timer{height:20px}.screen .pic{width:150px}
+.screen .side{padding:2px 16px}.screen .side .char{height:74px}.screen .side strong{font-size:40px}.screen .side .emblem{height:24px;width:24px}.screen .vs{width:52px;height:52px;font-size:26px}
+.duel .turn{font-size:22px}.duel .opts,.duel .qbox,.duel .versus{max-width:1000px}.duel .opts{gap:10px}
+#foot{min-height:124px;justify-content:center;gap:8px}.buzzer{min-height:104px;font-size:38px}.duel .why{padding:5px 16px}
+.screen .podium .step .char{height:130px}.screen .step strong{font-size:40px;line-height:1.2}.screen .step dl{font-size:14px;gap:0 10px}.screen .step.first .block{padding-bottom:30px}.screen .step h2{font-size:22px}.screen .cta{margin-top:6px}.screen .sign{font-size:30px}
+.play{padding:10px 12px 20px;gap:9px}.play #stage{gap:11px}#buddy .char{height:100px}
+.fbcard{max-height:96%}
+@media(min-width:701px){
+ .arena:not(.screen){padding:12px 16px 20px;gap:10px}.arena .sign{font-size:28px}
+ .intro{padding-top:56px}.intro-art .char{height:180px}.result>.char{height:240px}
+ .quest{padding:14px 16px;gap:10px}.region{min-height:170px}.quest>.char{height:100px}
+ .world{padding:14px 16px 30px;gap:10px}.path{grid-template-columns:repeat(3,1fr);gap:14px;max-width:1160px}.station:nth-child(even){transform:translateY(12px)}.station{border-radius:40px 22px 22px 40px}.thumb{width:76px;height:76px}.thumb img{max-height:50px;max-width:56px}.go{display:none}
+}
+@media(max-width:700px){.heroes{gap:3vw}.heroes .char{height:180px;max-width:34vw}.heroes .small{height:100px;max-width:22vw}.buzzer{min-height:88px;font-size:28px}}
+@media(min-width:701px){#setup{gap:10px}#setup .lobby{max-width:1180px}#setup fieldset{max-width:580px;padding:8px 14px;gap:4px}#setup textarea{height:46px}#setup input,#setup select{padding:4px 10px;font-size:15px}#setup .pick{grid-template-columns:repeat(8,1fr);gap:4px}#setup .pick .char{height:44px}#setup .pick label{padding:2px;font-size:11px}#setup .emblem{height:30px;width:30px}#setup p{margin:0}.rules{padding:10px 18px;max-width:1180px}.rules .filters{margin:0 0 6px}}
+.arena .fs{bottom:58px;opacity:.9}
