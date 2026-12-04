@@ -2,6 +2,7 @@ import {$,$$,esc,CHARS,charImg,emblem,load,save,confetti} from './core.js';
 import {GAMES,gamePage,stopGame} from './games.js';
 import {duelPage,stopDuel} from './duel.js';
 import {initFit} from './fit.js';
+import {initFull} from './full.js';
 import {questPage} from './quest.js';
 import {musicFor,initMusic} from './music.js';
 const root=$('#app');
@@ -30,7 +31,7 @@ function route(){stopGame();stopDuel();document.querySelector('.confetti')?.remo
  $$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===`#/${page}`));
  const R={'':home,quest:()=>questPage(root),battle:()=>duelPage(root),world,characters,leaderboard,achievements,game:()=>gamePage(root,arg)};
  (R[page]||home)();scrollTo(0,0)}
-initMusic($('#mus'));addEventListener('hashchange',route);initFit();route();
+initMusic($('#mus'));initFull($('#full'));addEventListener('hashchange',route);initFit();route();
 const snd=$('#snd');const lab=()=>snd.textContent=load().sound?'Suara: hidup':'Suara: mati';snd.onclick=()=>{save({sound:!load().sound});lab()};lab();
 
 document.addEventListener('change',e=>{if(e.target.matches('.pick input'))document.querySelectorAll(`.pick input[name="${e.target.name}"]`).forEach(i=>i.parentElement.classList.toggle('on',i.checked))});

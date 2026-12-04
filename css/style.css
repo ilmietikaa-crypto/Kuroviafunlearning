@@ -171,4 +171,6 @@ body[data-page=battle] .fs{bottom:56px}
 }
 @media(max-width:700px){.heroes{gap:3vw}.heroes .char{height:180px;max-width:34vw}.heroes .small{height:100px;max-width:22vw}.buzzer{min-height:88px;font-size:28px}}
 @media(min-width:701px){#setup{gap:10px}#setup .lobby{max-width:1180px}#setup fieldset{max-width:580px;padding:8px 14px;gap:4px}#setup textarea{height:46px}#setup input,#setup select{padding:4px 10px;font-size:15px}#setup .pick{grid-template-columns:repeat(8,1fr);gap:4px}#setup .pick .char{height:44px}#setup .pick label{padding:2px;font-size:11px}#setup .emblem{height:30px;width:30px}#setup p{margin:0}.rules{padding:10px 18px;max-width:1180px}.rules .filters{margin:0 0 6px}}
-.arena .fs{bottom:58px;opacity:.9}
+#full{position:fixed;right:10px;bottom:52px;z-index:25;border:3px solid var(--green);background:var(--gold);color:var(--green);border-radius:99px;padding:6px 14px;font:800 13px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #0003}
+#full[hidden]{display:none}
+@media(max-width:700px){#full,#mus{font-size:11px;padding:4px 10px}#full{bottom:42px}}

@@ -16,7 +16,7 @@ Framework Preset: *Other*. Build Command dan Output Directory dibiarkan kosong.
 Buka menu **Battle** di browser IFP, isi dua kelompok, pilih mode:
 - **Bergiliran:** soal bergantian; jika salah, lawan boleh merebut.
 - **Rebutan buzzer:** perwakilan berdiri di sisi kiri dan kanan layar, yang menyentuh BUZZ lebih dulu menjawab.
-Tekan **Layar penuh**. Peringkat kelompok tersimpan di browser perangkat tersebut.
+Tombol **Layar penuh** ada di kanan bawah semua halaman. Peringkat kelompok tersimpan di browser perangkat tersebut.
 
 ## Petualangan
 Empat wilayah (satu per bab). Kalahkan penjaga untuk membuka wilayah berikutnya; sisa nyawa menjadi bintang.
